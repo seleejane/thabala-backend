@@ -1,0 +1,16 @@
+# Local credentials and environment-specific settings
+.env
+.env.*
+!.env.example
+
+# Dependencies, generated builds and local database data
+node_modules/
+dist/
+build/
+.strapi/
+.cache/
+.tmp/
+*.log
+
+# Runtime-managed media
+public/uploads/
