@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_sports_players",
+  "info": {
+    "displayName": "Player",
+    "icon": "user",
+    "description": "A player in a published team roster"
+  },
+  "options": {},
+  "attributes": {
+    "slot": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "position": {
+      "type": "string",
+      "maxLength": 80
+    }
+  }
+}

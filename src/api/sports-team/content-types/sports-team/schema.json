@@ -1,0 +1,93 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sports_teams",
+  "info": {
+    "singularName": "sports-team",
+    "pluralName": "sports-teams",
+    "displayName": "Sports team",
+    "description": "Football, netball, and volleyball team directory profiles"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 140
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "sport": {
+      "type": "enumeration",
+      "enum": ["football", "netball", "volleyball"],
+      "required": true
+    },
+    "namePendingConfirmation": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "kit": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sports.team-kit",
+      "required": true
+    },
+    "groupImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "groupImageAlternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "groupImageIsIllustrative": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "players": {
+      "type": "component",
+      "repeatable": true,
+      "component": "sports.player"
+    },
+    "rosterIsIllustrative": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "manager": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "publicContact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "trainingGround": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "lastVerifiedOn": {
+      "type": "date"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

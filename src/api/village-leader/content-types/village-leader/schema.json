@@ -1,0 +1,90 @@
+{
+  "kind": "collectionType",
+  "collectionName": "village_leaders",
+  "info": {
+    "singularName": "village-leader",
+    "pluralName": "village-leaders",
+    "displayName": "Village leader",
+    "description": "Traditional, elected, development committee, and spiritual leadership profiles"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 140
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "leadershipGroup": {
+      "type": "enumeration",
+      "enum": ["traditional", "elected", "village-development-committee", "spiritual"],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "wardOrArea": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "responsibilities": {
+      "type": "blocks",
+      "required": true
+    },
+    "biography": {
+      "type": "blocks"
+    },
+    "wardIssueGuidance": {
+      "type": "text"
+    },
+    "publicContact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "portrait": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "portraitAlternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "portraitCredit": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "lastVerifiedOn": {
+      "type": "date",
+      "required": true
+    },
+    "source": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.source",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

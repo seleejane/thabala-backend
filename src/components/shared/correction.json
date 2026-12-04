@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_corrections",
+  "info": {
+    "displayName": "Dated correction",
+    "icon": "pencil",
+    "description": "A visible correction kept on the original public page"
+  },
+  "options": {},
+  "attributes": {
+    "correctedOn": {
+      "type": "datetime",
+      "required": true
+    },
+    "summary": {
+      "type": "string",
+      "required": true,
+      "maxLength": 180
+    },
+    "details": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_sources",
+  "info": {
+    "displayName": "Source",
+    "icon": "link",
+    "description": "Where information came from and when it was checked"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "checkedOn": {
+      "type": "date",
+      "required": true
+    }
+  }
+}

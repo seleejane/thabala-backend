@@ -1,0 +1,126 @@
+{
+  "kind": "collectionType",
+  "collectionName": "notices",
+  "info": {
+    "singularName": "notice",
+    "pluralName": "notices",
+    "displayName": "Village notice",
+    "description": "Meetings, weddings, death notices, and general village notices"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 180
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["meeting", "wedding", "death-notice", "general"],
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 280
+    },
+    "body": {
+      "type": "blocks",
+      "required": true
+    },
+    "issuingSource": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "publicationDate": {
+      "type": "date",
+      "required": true
+    },
+    "startsAt": {
+      "type": "datetime"
+    },
+    "venue": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "ward": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "expiresAt": {
+      "type": "datetime"
+    },
+    "priority": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "imageCredit": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "corrections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.correction"
+    },
+    "exactTextApproved": {
+      "type": "boolean",
+      "default": false,
+      "required": true,
+      "private": true
+    },
+    "imageApproved": {
+      "type": "boolean",
+      "default": false,
+      "required": true,
+      "private": true
+    },
+    "secondReviewerApproved": {
+      "type": "boolean",
+      "default": false,
+      "required": true,
+      "private": true
+    },
+    "approvingFamilyContact": {
+      "type": "string",
+      "maxLength": 200,
+      "private": true
+    },
+    "approvalEvidence": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files"],
+      "private": true
+    },
+    "internalReviewNotes": {
+      "type": "text",
+      "private": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

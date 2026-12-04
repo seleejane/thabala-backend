@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "correction_requests",
+  "info": {
+    "singularName": "correction-request",
+    "pluralName": "correction-requests",
+    "displayName": "Correction request",
+    "description": "Private inbox for public suggestions about outdated or incorrect content"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "targetType": {
+      "type": "enumeration",
+      "enum": ["leader", "business", "service", "download", "notice", "event", "archive-item", "sports-team", "other"],
+      "required": true
+    },
+    "targetPath": {
+      "type": "string",
+      "required": true,
+      "maxLength": 500
+    },
+    "details": {
+      "type": "text",
+      "required": true,
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "submitterName": {
+      "type": "string",
+      "maxLength": 120,
+      "private": true
+    },
+    "submitterContact": {
+      "type": "string",
+      "maxLength": 200,
+      "private": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "reviewing", "resolved", "rejected"],
+      "default": "new",
+      "required": true,
+      "private": true
+    },
+    "resolutionNotes": {
+      "type": "text",
+      "private": true
+    }
+  }
+}

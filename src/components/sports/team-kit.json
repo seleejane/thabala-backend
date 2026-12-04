@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_sports_team_kits",
+  "info": {
+    "displayName": "Team kit",
+    "icon": "shirt",
+    "description": "Team colours and kit pattern"
+  },
+  "options": {},
+  "attributes": {
+    "primaryColourName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "primaryColourHex": {
+      "type": "string",
+      "required": true,
+      "regex": "^#[0-9A-Fa-f]{6}$"
+    },
+    "secondaryColourName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "secondaryColourHex": {
+      "type": "string",
+      "required": true,
+      "regex": "^#[0-9A-Fa-f]{6}$"
+    },
+    "pattern": {
+      "type": "enumeration",
+      "enum": ["stripes", "hoops", "split", "sash", "chevron", "shoulders", "pinstripes", "side-panels", "solid"],
+      "required": true
+    },
+    "shortsColour": {
+      "type": "enumeration",
+      "enum": ["primary", "secondary"],
+      "default": "primary",
+      "required": true
+    },
+    "coloursConfirmed": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

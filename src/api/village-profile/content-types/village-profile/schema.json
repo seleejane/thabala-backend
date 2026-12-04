@@ -1,0 +1,86 @@
+{
+  "kind": "singleType",
+  "collectionName": "village_profiles",
+  "info": {
+    "singularName": "village-profile",
+    "pluralName": "village-profiles",
+    "displayName": "Village profile",
+    "description": "Verified facts and introductory content for About Thabala"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "default": "About Thabala",
+      "maxLength": 120
+    },
+    "introduction": {
+      "type": "blocks",
+      "required": true
+    },
+    "district": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "default": "Botswana",
+      "maxLength": 100
+    },
+    "distanceFromSeroweKm": {
+      "type": "decimal",
+      "min": 0
+    },
+    "populationStatement": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "livelihoods": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
+    },
+    "socialServices": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
+    },
+    "photograph": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "photographAlternativeText": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "photographCredit": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "lastVerifiedOn": {
+      "type": "date",
+      "required": true
+    },
+    "source": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.source",
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

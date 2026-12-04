@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "download_purposes",
+  "info": {
+    "singularName": "download-purpose",
+    "pluralName": "download-purposes",
+    "displayName": "Download purpose",
+    "description": "Groups forms and files by the task they help a resident complete"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 100
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "required": true
+    },
+    "downloads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::download.download",
+      "mappedBy": "purpose"
+    }
+  }
+}

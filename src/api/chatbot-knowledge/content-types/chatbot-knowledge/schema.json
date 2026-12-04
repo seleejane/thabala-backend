@@ -1,0 +1,10 @@
+{
+  "kind": "singleType",
+  "collectionName": "chatbot_knowledge",
+  "info": { "singularName": "chatbot-knowledge", "pluralName": "chatbot-knowledges", "displayName": "Chatbot knowledge" },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "markdown": { "type": "text", "required": true }
+  }
+}

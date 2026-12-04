@@ -1,0 +1,114 @@
+{
+  "kind": "collectionType",
+  "collectionName": "businesses",
+  "info": {
+    "singularName": "business",
+    "pluralName": "businesses",
+    "displayName": "Business",
+    "description": "Verified local business and service-provider profiles"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 140
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 280
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::business-category.business-category",
+      "inversedBy": "businesses",
+      "required": true
+    },
+    "services": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item",
+      "required": true,
+      "min": 1
+    },
+    "serviceAreas": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item",
+      "required": true,
+      "min": 1
+    },
+    "openingHours": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketplace.opening-period"
+    },
+    "publicContact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "contactApprovedForPublication": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "listingStatus": {
+      "type": "enumeration",
+      "enum": ["unverified", "verified", "temporarily-closed", "permanently-closed"],
+      "default": "unverified",
+      "required": true
+    },
+    "wardOrArea": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "lastVerifiedOn": {
+      "type": "date"
+    },
+    "ownerApprovalEvidence": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files"],
+      "private": true
+    },
+    "ownerPrivateContact": {
+      "type": "string",
+      "maxLength": 200,
+      "private": true
+    },
+    "internalReviewNotes": {
+      "type": "text",
+      "private": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

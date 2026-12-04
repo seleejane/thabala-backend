@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_archive_media_entries",
+  "info": {
+    "displayName": "Archive media entry",
+    "icon": "picture",
+    "description": "An approved photograph, scan, audio recording, or video in an archive item"
+  },
+  "options": {},
+  "attributes": {
+    "media": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images", "files", "videos", "audios"]
+    },
+    "caption": {
+      "type": "text",
+      "required": true
+    },
+    "alternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "contributorCredit": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "recordedOn": {
+      "type": "date"
+    },
+    "approximatePeriod": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "permissionStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "obtained", "not-required"],
+      "default": "pending",
+      "required": true
+    }
+  }
+}

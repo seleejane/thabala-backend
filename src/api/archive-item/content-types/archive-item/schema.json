@@ -1,0 +1,111 @@
+{
+  "kind": "collectionType",
+  "collectionName": "archive_items",
+  "info": {
+    "singularName": "archive-item",
+    "pluralName": "archive-items",
+    "displayName": "Archive item",
+    "description": "Albums, oral recollections, scanned keepsakes, and dated community records"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 180
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "archiveKind": {
+      "type": "enumeration",
+      "enum": ["album", "oral-recollection", "scanned-keepsake", "programme", "other"],
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true,
+      "maxLength": 280
+    },
+    "story": {
+      "type": "blocks"
+    },
+    "recordedOn": {
+      "type": "date"
+    },
+    "approximatePeriod": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "year": {
+      "type": "integer",
+      "min": 1800,
+      "max": 2200
+    },
+    "eventOrOccasion": {
+      "type": "string",
+      "maxLength": 180
+    },
+    "themes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "coverImageAlternativeText": {
+      "type": "string",
+      "required": true,
+      "maxLength": 300
+    },
+    "entries": {
+      "type": "component",
+      "repeatable": true,
+      "component": "archive.media-entry",
+      "required": true,
+      "min": 1
+    },
+    "events": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::event.event",
+      "mappedBy": "archiveItems"
+    },
+    "publicationPermission": {
+      "type": "enumeration",
+      "enum": ["pending", "obtained", "not-required"],
+      "default": "pending",
+      "required": true
+    },
+    "permissionEvidence": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files"],
+      "private": true
+    },
+    "contributorPrivateContact": {
+      "type": "string",
+      "maxLength": 200,
+      "private": true
+    },
+    "internalReviewNotes": {
+      "type": "text",
+      "private": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_marketplace_opening_periods",
+  "info": {
+    "displayName": "Opening period",
+    "icon": "clock",
+    "description": "Opening times for one day or named period"
+  },
+  "options": {},
+  "attributes": {
+    "day": {
+      "type": "enumeration",
+      "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "required": true
+    },
+    "opensAt": {
+      "type": "time"
+    },
+    "closesAt": {
+      "type": "time"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 120
+    }
+  }
+}

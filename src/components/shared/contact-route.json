@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_contact_routes",
+  "info": {
+    "displayName": "Contact route",
+    "icon": "phone",
+    "description": "A contact route that has been approved for public display"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "contactName": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "email": {
+      "type": "email"
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

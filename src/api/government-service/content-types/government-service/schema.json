@@ -1,0 +1,77 @@
+{
+  "kind": "collectionType",
+  "collectionName": "government_services",
+  "info": {
+    "singularName": "government-service",
+    "pluralName": "government-services",
+    "displayName": "Government service",
+    "description": "Local offices and official external e-service destinations"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "serviceKind": {
+      "type": "enumeration",
+      "enum": ["local-office", "external-portal"],
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "responsibleAuthority": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "destinationUrl": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "externalProcessNotice": {
+      "type": "text"
+    },
+    "publicContact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlternativeText": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "lastCheckedOn": {
+      "type": "date",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

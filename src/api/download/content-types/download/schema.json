@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "downloads",
+  "info": {
+    "singularName": "download",
+    "pluralName": "downloads",
+    "displayName": "Document or form",
+    "description": "Stable document detail pages with current and previous file versions"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 180
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "issuingOffice": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "purpose": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::download-purpose.download-purpose",
+      "inversedBy": "downloads",
+      "required": true
+    },
+    "versions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "documents.file-version",
+      "required": true,
+      "min": 1
+    },
+    "returnInstructions": {
+      "type": "blocks",
+      "required": true
+    },
+    "replacement": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::download.download"
+    },
+    "lastVerifiedOn": {
+      "type": "date",
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

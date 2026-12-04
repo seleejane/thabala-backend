@@ -1,0 +1,92 @@
+{
+  "kind": "collectionType",
+  "collectionName": "events",
+  "info": {
+    "singularName": "event",
+    "pluralName": "events",
+    "displayName": "Village event",
+    "description": "Community events and calendar entries in Botswana local time"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 180
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "blocks",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["holiday", "meeting", "sports", "entertainment", "celebration"],
+      "required": true
+    },
+    "startsAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "endsAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "allDay": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "eventStatus": {
+      "type": "enumeration",
+      "enum": ["confirmed", "tentative", "postponed", "cancelled"],
+      "default": "tentative",
+      "required": true
+    },
+    "venue": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "organiser": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "publicContact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact-route"
+    },
+    "source": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.source",
+      "required": true
+    },
+    "holidayKind": {
+      "type": "enumeration",
+      "enum": ["statutory", "additional", "observed"]
+    },
+    "observes": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "archiveItems": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::archive-item.archive-item",
+      "inversedBy": "events"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

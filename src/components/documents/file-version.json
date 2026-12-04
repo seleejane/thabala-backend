@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_documents_file_versions",
+  "info": {
+    "displayName": "File version",
+    "icon": "file",
+    "description": "A dated version of a downloadable document"
+  },
+  "options": {},
+  "attributes": {
+    "versionLabel": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "issuedOn": {
+      "type": "date",
+      "required": true
+    },
+    "language": {
+      "type": "enumeration",
+      "enum": ["English", "Setswana", "Bilingual", "Other"],
+      "required": true
+    },
+    "fileType": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30
+    },
+    "fileSizeBytes": {
+      "type": "biginteger",
+      "required": true,
+      "min": "1"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["files"]
+    },
+    "isCurrent": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}
